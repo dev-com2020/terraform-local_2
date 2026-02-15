@@ -9,5 +9,12 @@ terraform {
       source = "hashicorp/random"
       version = "3.8.1"
     }
+    docker = {
+      source = "kreuzwerker/docker"
+      version = "3.6.2"
+    }
   }
+}
+provider "docker" {
+  host = "unix:///var/run/docker.sock"
 }

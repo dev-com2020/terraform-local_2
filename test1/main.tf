@@ -25,4 +25,24 @@ resource "local_sensitive_file" "klucz" {
     }
 }
 
+resource "docker_image" "python" {
+  name         = "python:3.12-slim"
+  keep_locally = true
+}
+
+resource "docker_container" "job" {
+  name  = "py-job-tf"
+  image = docker_image.python.image_id
+  command = ["python", 
+             "-c",
+             "import time; ", 
+             "print('Hello from Python in Docker!');",
+             "time.sleep(10**9)"]
+  must_run = false
+}
+
+output "komenda" {
+  value = docker_container.job.command
+}
+
 # tu jest miejsce na deklarację outputów (po resource)
